@@ -1,612 +1,1969 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1181290202717177"
-     crossorigin="anonymous"></script>
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="manifest" href="/manifest.json">
-<link rel="canonical" href="https://splitbilltools.com/">
-<meta name="theme-color" content="#2563eb">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SplitBillTools | Split Bills, Manage Expenses & Convert Currency</title>
+
+<meta name="description" content="Simplify everyday finances with SplitBillTools. Split bills, scan receipts, convert 100+ currencies, manage group expenses and plan travel budgets with free online tools.">
+
+<meta name="theme-color" content="#080f20">
+<meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Split Bill">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="canonical" href="https://splitbilltools.com/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="manifest" href="/manifest.json">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="SplitBillTools | Make Every Expense Easier">
+<meta property="og:description" content="Split bills, manage shared expenses, convert currencies and plan costs with simple online tools.">
+<meta property="og:url" content="https://splitbilltools.com/">
+<meta property="og:site_name" content="SplitBillTools">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SplitBillTools">
+<meta name="twitter:description" content="Smart tools for bills, budgets, currencies and everyday expenses.">
+
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2233H42QE8"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
-function gtag(){
-    dataLayer.push(arguments);
-}
+function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-2233H42QE8');
 </script>
-<title>Split Bill Tools | Bill Splitter, Currency & Expense Tools</title>
 
-<meta name="description"
-content="Free Split Bill Tools for bill splitting, 100+ currency conversion, receipt scanning, travel budgets, group expenses, business costs, and student living tools.">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1181290202717177"
+crossorigin="anonymous"></script>
 
 <style>
 :root {
-    --primary: #2563eb;
-    --primary-hover: #1d4ed8;
-    --bg-main: #f8fafc;
-    --card-bg: #ffffff;
-    --text-title: #0f172a;
-    --text-body: #334155;
-    --border: #e2e8f0;
+    --navy: #081225;
+    --navy-light: #101e38;
+    --blue: #3568f5;
+    --blue-dark: #2453dc;
+    --blue-soft: #edf3ff;
+    --ink: #111c32;
+    --muted: #69778e;
+    --muted-light: #96a2b5;
+    --white: #ffffff;
+    --bg: #f6f8fc;
+    --border: #e8edf5;
+    --green: #159b72;
+    --radius: 20px;
+    --shadow: 0 12px 35px rgba(20,40,80,.055);
 }
+
 * {
     box-sizing: border-box;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     margin: 0;
     padding: 0;
 }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
 body {
-    background-color: var(--bg-main);
-    color: var(--text-body);
-    padding: 20px 15px;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
 }
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
 .container {
-    max-width: 520px;
-    width: 100%;
-    margin: 10px auto;
-    background: var(--card-bg);
-    padding: 30px 24px;
-    border-radius: 24px;
-    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+    width: min(1160px, calc(100% - 40px));
+    margin: auto;
 }
-header {
-    text-align: center;
+
+/* NAVIGATION */
+
+.navbar {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,.94);
+    border-bottom: 1px solid rgba(226,232,240,.8);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
 }
-header h1 {
-    color: var(--text-title);
-    font-size: 28px;
-    font-weight: 800;
-    margin-bottom: 8px;
-}
-header p {
-    color: #64748b;
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 28px;
-}
-/* =====================================================
-   EXPLORE MORE TOOLS
-===================================================== */
-.tool-sections {
-    margin-bottom: 30px;
-    text-align: left;
-}
-.tool-sections h2 {
-    color: var(--text-title);
-    font-size: 20px;
-    margin-bottom: 14px;
-}
-.tool-section-list {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-}
-.tool-section-card {
+
+.nav-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 15px 16px;
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    text-decoration: none;
-    color: var(--text-title);
-    transition:
-        transform 0.15s ease,
-        box-shadow 0.15s ease,
-        border-color 0.15s ease;
+    gap: 20px;
 }
-.tool-section-card:hover {
-    transform: translateY(-1px);
-    border-color: var(--primary);
-    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.10);
-}
-.tool-section-left {
+
+.brand {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 11px;
+    flex-shrink: 0;
 }
-.tool-section-icon {
+
+.brand-logo {
     width: 42px;
     height: 42px;
+    border-radius: 13px;
+    background: linear-gradient(145deg,#477cff,#2452df);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 5px 13px rgba(53,104,245,.24);
+}
+
+.brand-logo svg {
+    width: 24px;
+    height: 24px;
+}
+
+.brand-name {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+    color: var(--navy);
+}
+
+.brand-name span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    font-weight: 650;
+    color: #536078;
+    transition: color .2s;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+.nav-cta {
+    background: var(--blue);
+    color: white !important;
+    padding: 12px 19px;
+    border-radius: 11px;
+    font-size: 13px !important;
+    font-weight: 750 !important;
+    box-shadow: 0 5px 14px rgba(53,104,245,.19);
+    transition: .2s;
+}
+
+.nav-cta:hover {
+    background: var(--blue-dark);
+    transform: translateY(-1px);
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--navy);
+    color: white;
+    padding: 85px 0 90px;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 620px;
+    height: 620px;
+    border-radius: 50%;
+    background: radial-gradient(circle,rgba(53,104,245,.23),transparent 68%);
+    top: -300px;
+    right: -80px;
+    pointer-events: none;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle,rgba(42,114,255,.13),transparent 70%);
+    bottom: -330px;
+    left: -120px;
+    pointer-events: none;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.08fr .92fr;
+    align-items: center;
+    gap: 65px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content {
+    max-width: 610px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #b7cbff;
+    background: rgba(65,115,255,.12);
+    border: 1px solid rgba(115,151,255,.22);
+    border-radius: 50px;
+    padding: 9px 14px;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.eyebrow-dot {
+    width: 7px;
+    height: 7px;
+    background: #70a1ff;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #70a1ff;
+}
+
+.hero h1 {
+    font-size: clamp(39px,5.3vw,66px);
+    line-height: 1.08;
+    letter-spacing: -2.9px;
+    font-weight: 850;
+    margin-bottom: 23px;
+}
+
+.hero h1 span {
+    background: linear-gradient(100deg,#8eb4ff,#5283ff,#b6c9ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    font-size: 16px;
+    line-height: 1.85;
+    color: #aab7cc;
+    max-width: 500px;
+    margin-bottom: 30px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg,#4d7cff,#3060ee);
+    color: white;
+    padding: 16px 23px;
     border-radius: 12px;
-    background: #eff6ff;
+    font-size: 14px;
+    font-weight: 750;
+    box-shadow: 0 9px 24px rgba(38,91,235,.3);
+    transition: .22s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 27px rgba(38,91,235,.38);
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 20px;
+    border: 1px solid rgba(255,255,255,.19);
+    border-radius: 12px;
+    color: #e0e8f8;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.btn-secondary:hover {
+    background: rgba(255,255,255,.08);
+    border-color: rgba(255,255,255,.4);
+}
+
+.hero-trust {
+    display: flex;
+    align-items: center;
+    gap: 19px;
+    flex-wrap: wrap;
+    margin-top: 29px;
+    color: #9eacc2;
+    font-size: 12px;
+}
+
+.hero-trust span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.hero-trust b {
+    color: #83a9ff;
+    font-size: 15px;
+}
+
+/* HERO PREVIEW */
+
+.preview-wrap {
+    position: relative;
+    padding: 15px;
+}
+
+.preview-glow {
+    position: absolute;
+    inset: 10%;
+    background: #3069ef;
+    filter: blur(85px);
+    opacity: .23;
+    border-radius: 50%;
+}
+
+.preview-card {
+    position: relative;
+    background: white;
+    border-radius: 23px;
+    padding: 26px;
+    color: var(--ink);
+    box-shadow: 0 25px 70px rgba(0,0,0,.28);
+    transform: rotate(1.5deg);
+}
+
+.preview-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.preview-heading {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.preview-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.preview-status {
+    font-size: 10px;
+    font-weight: 750;
+    color: var(--green);
+    background: #eaf8f2;
+    padding: 7px 10px;
+    border-radius: 20px;
+}
+
+.preview-total {
+    background: #f3f6fd;
+    border: 1px solid #e9eef8;
+    border-radius: 15px;
+    padding: 19px;
+    margin-bottom: 18px;
+}
+
+.preview-total small {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.preview-total strong {
+    display: block;
+    font-size: 32px;
+    letter-spacing: -1.4px;
+    margin-top: 5px;
+}
+
+.preview-total span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.preview-members-title {
+    font-size: 12px;
+    font-weight: 750;
+    margin-bottom: 13px;
+}
+
+.preview-member {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #eef1f6;
+}
+
+.member-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.member-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.avatar-one {
+    background: #e8efff;
+    color: #3e69db;
+}
+
+.avatar-two {
+    background: #e4f6ef;
+    color: #16875f;
+}
+
+.avatar-three {
+    background: #fff0e5;
+    color: #c47a36;
+}
+
+.member-name {
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.member-detail {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.member-amount {
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.preview-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 19px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.preview-bottom strong {
+    color: var(--green);
+}
+
+.floating-note {
+    position: absolute;
+    bottom: -10px;
+    left: -15px;
+    background: white;
+    color: var(--ink);
+    padding: 13px 16px;
+    border-radius: 13px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.18);
+    font-size: 11px;
+    font-weight: 750;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.floating-check {
+    width: 27px;
+    height: 27px;
+    background: #e4f7ee;
+    color: #16875f;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+}
+
+/* TRUST STRIP */
+
+.trust-strip {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 22px 0;
+}
+
+.trust-items {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 21px;
-    flex-shrink: 0;
+    flex-wrap: wrap;
+    gap: 30px 55px;
 }
-.tool-section-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--text-title);
-}
-.tool-section-description {
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #56647a;
     font-size: 12px;
-    color: #64748b;
-    margin-top: 3px;
-    line-height: 1.4;
-}
-.tool-section-arrow {
-    color: var(--primary);
-    font-size: 20px;
     font-weight: 700;
-    flex-shrink: 0;
 }
-/* =====================================================
-   FAQ
-===================================================== */
-.faq-section {
-    margin-top: 35px;
-    text-align: left;
+
+.trust-icon {
+    color: var(--blue);
+    font-size: 17px;
 }
-.faq-section h2 {
-    color: var(--text-title);
-    margin-bottom: 15px;
-    font-size: 20px;
+
+/* SECTION COMMON */
+
+.section {
+    padding: 82px 0;
 }
-.faq-section details {
+
+.section-heading {
+    text-align: center;
+    max-width: 660px;
+    margin: 0 auto 43px;
+}
+
+.section-label {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+    margin-bottom: 13px;
+}
+
+.section-heading h2 {
+    font-size: clamp(28px,3.5vw,39px);
+    line-height: 1.2;
+    letter-spacing: -1.3px;
+    font-weight: 850;
+    color: var(--navy);
+    margin-bottom: 13px;
+}
+
+.section-heading p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+/* TOOLS */
+
+.tools-section {
+    background: var(--bg);
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 17px;
+}
+
+.tool-card {
+    background: white;
     border: 1px solid var(--border);
-    border-radius: 12px;
-    margin-bottom: 10px;
-    background: #fff;
+    border-radius: 19px;
+    padding: 23px;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: transform .24s, box-shadow .24s, border-color .24s;
+}
+
+.tool-card:hover {
+    transform: translateY(-5px);
+    border-color: #c6d6ff;
+    box-shadow: 0 17px 40px rgba(30,60,120,.09);
+}
+
+.tool-icon {
+    width: 47px;
+    height: 47px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.icon-blue { background:#edf2ff; }
+.icon-green { background:#eaf8f1; }
+.icon-purple { background:#f2edff; }
+.icon-orange { background:#fff2e8; }
+.icon-cyan { background:#e9f8fc; }
+.icon-pink { background:#fff0f5; }
+.icon-gold { background:#fff7df; }
+
+.tool-card h3 {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -.3px;
+    margin-bottom: 9px;
+    color: var(--navy);
+}
+
+.tool-card p {
+    font-size: 12px;
+    line-height: 1.75;
+    color: var(--muted);
+    flex: 1;
+}
+
+.tool-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 17px;
+    font-size: 12px;
+    color: var(--blue);
+    font-weight: 800;
+    transition: gap .2s;
+}
+
+.tool-card:hover .tool-link {
+    gap: 12px;
+}
+
+.tool-link span {
+    font-size: 17px;
+}
+
+/* FEATURE BANNER */
+
+.feature-section {
+    padding: 15px 0 82px;
+}
+
+.feature-banner {
+    background: linear-gradient(115deg,#101d37,#172c50);
+    border-radius: 25px;
+    padding: 45px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    color: white;
+    position: relative;
     overflow: hidden;
 }
-.faq-section summary {
-    padding: 15px;
-    cursor: pointer;
-    font-weight: 700;
-    color: var(--text-title);
-    list-style: none;
-    font-size: 14px;
+
+.feature-banner::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: rgba(55,108,255,.17);
+    filter: blur(65px);
+    right: 15%;
+    top: -190px;
 }
-.faq-section summary::-webkit-details-marker {
+
+.feature-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 610px;
+}
+
+.feature-copy .section-label {
+    color: #9cbaff;
+}
+
+.feature-copy h2 {
+    font-size: clamp(25px,3vw,34px);
+    line-height: 1.25;
+    letter-spacing: -1px;
+    margin-bottom: 13px;
+}
+
+.feature-copy p {
+    color: #afbdd2;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 530px;
+}
+
+.feature-button {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    background: white;
+    color: var(--blue-dark);
+    border-radius: 12px;
+    padding: 15px 21px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.feature-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.15);
+}
+
+/* HOW IT WORKS */
+
+.steps-section {
+    background: white;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 35px;
+    text-align: center;
+}
+
+.step-number {
+    width: 53px;
+    height: 53px;
+    margin: 0 auto 19px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    color: var(--blue);
+    background: var(--blue-soft);
+    font-size: 18px;
+    font-weight: 850;
+}
+
+.step h3 {
+    font-size: 16px;
+    margin-bottom: 9px;
+    color: var(--navy);
+}
+
+.step p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 270px;
+    margin: auto;
+}
+
+/* FAQ */
+
+.faq-section {
+    background: var(--bg);
+}
+
+.faq-container {
+    max-width: 790px;
+    margin: auto;
+}
+
+.faq-list {
+    display: grid;
+    gap: 11px;
+}
+
+.faq-list details {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color .2s;
+}
+
+.faq-list details[open] {
+    border-color: #cbd9ff;
+}
+
+.faq-list summary {
+    padding: 19px 21px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 13px;
+    font-weight: 750;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.faq-list summary::-webkit-details-marker {
     display: none;
 }
-.faq-section summary::after {
+
+.faq-list summary::after {
     content: "+";
-    float: right;
-    font-size: 20px;
-    color: var(--primary);
+    font-size: 21px;
+    color: var(--blue);
+    font-weight: 400;
+    flex-shrink: 0;
 }
-.faq-section details[open] summary::after {
+
+.faq-list details[open] summary::after {
     content: "−";
 }
-.faq-section details p {
-    padding: 0 15px 15px;
-    line-height: 1.6;
-    font-size: 14px;
-    color: var(--text-body);
+
+.faq-answer {
+    padding: 0 21px 19px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
 }
-/* =====================================================
-   PWA INSTALL SECTION
-===================================================== */
-.install-section {
-    margin-top: 30px;
-    text-align: left;
+
+.faq-answer p + p {
+    margin-top: 10px;
 }
-.install-section h2 {
-    color: var(--text-title);
-    margin-bottom: 15px;
-    font-size: 20px;
+
+/* FINAL CTA */
+
+.final-cta {
+    padding: 0 0 80px;
+    background: var(--bg);
 }
-.install-card {
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    background: #fff;
-    padding: 18px;
+
+.cta-inner {
+    text-align: center;
+    background: linear-gradient(125deg,#3264eb,#244dc9);
+    color: white;
+    padding: 48px 25px;
+    border-radius: 23px;
+    box-shadow: 0 16px 40px rgba(43,89,220,.16);
+}
+
+.cta-inner h2 {
+    font-size: clamp(25px,3vw,35px);
+    letter-spacing: -1px;
     margin-bottom: 12px;
 }
-.install-card h3 {
-    color: var(--text-title);
-    font-size: 16px;
-    margin-bottom: 8px;
-}
-.install-card p {
-    color: var(--text-body);
-    font-size: 14px;
-    line-height: 1.5;
-    margin-bottom: 6px;
-}
-.action-btn {
-    display: block;
-    padding: 14px 16px;
-    font-size: 15px;
-    border-radius: 12px;
-    border: none;
-    width: 100%;
-    font-weight: 700;
-    cursor: pointer;
-    background-color: var(--primary);
-    color: white;
-    text-decoration: none;
-    text-align: center;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.20);
-    transition: background 0.2s;
-    margin-top: 12px;
-}
-.action-btn:hover {
-    background-color: var(--primary-hover);
-}
-#installAppButton {
-    display: none;
-}
-/* =====================================================
-   FOOTER
-===================================================== */
-footer {
-    margin-top: 30px;
-    padding: 24px 0 10px 0;
+
+.cta-inner p {
+    color: #dce6ff;
     font-size: 13px;
-    color: #64748b;
-    text-align: center;
     line-height: 1.8;
+    margin-bottom: 23px;
 }
-footer a {
-    color: #2563eb;
-    text-decoration: none;
-    margin-left: 5px;
+
+.cta-button {
+    display: inline-flex;
+    padding: 15px 24px;
+    background: white;
+    color: #2453d6;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.14);
+}
+
+/* FOOTER */
+
+.footer {
+    background: #081225;
+    color: white;
+    padding: 48px 0 22px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.footer-brand {
+    max-width: 320px;
+}
+
+.footer-brand .brand-name {
+    color: white;
+}
+
+.footer-brand p {
+    color: #93a2ba;
+    font-size: 12px;
+    line-height: 1.9;
+    margin-top: 15px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 25px;
+    align-content: flex-start;
+    justify-content: flex-end;
+}
+
+.footer-links a {
+    color: #c0ccde;
+    font-size: 12px;
     font-weight: 600;
+    transition: color .2s;
 }
-footer a:hover {
-    text-decoration: underline;
+
+.footer-links a:hover {
+    color: #83a9ff;
+}
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 21px;
+    color: #77879f;
+    font-size: 11px;
+}
+
+.footer-bottom a {
+    color: #a9c1ff;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-content {
+    animation: fadeUp .7s ease both;
+}
+
+.preview-wrap {
+    animation: fadeUp .8s .12s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .hero-grid {
+        gap: 30px;
+    }
+
+    .tools-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .nav-links {
+        gap: 17px;
+    }
+
+    .feature-banner {
+        padding: 35px;
+    }
+}
+
+@media (max-width: 680px) {
+    .container {
+        width: min(100% - 32px, 520px);
+    }
+
+    .navbar {
+        height: 68px;
+    }
+
+    .brand-name {
+        font-size: 17px;
+    }
+
+    .brand-logo {
+        width: 38px;
+        height: 38px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a:not(.nav-cta) {
+        display: none;
+    }
+
+    .nav-cta {
+        padding: 10px 13px;
+        font-size: 11px !important;
+    }
+
+    .hero {
+        padding: 62px 0 67px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 34px;
+    }
+
+    .hero h1 {
+        font-size: clamp(39px,10vw,53px);
+        letter-spacing: -2px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-actions {
+        gap: 10px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        padding: 14px 16px;
+        font-size: 12px;
+    }
+
+    .hero-trust {
+        gap: 12px 16px;
+        font-size: 11px;
+    }
+
+    .preview-wrap {
+        max-width: 440px;
+        margin: auto;
+        width: 100%;
+        padding: 8px 8px 18px;
+    }
+
+    .preview-card {
+        padding: 21px;
+        transform: none;
+    }
+
+    .floating-note {
+        left: -1px;
+        bottom: -2px;
+    }
+
+    .trust-strip {
+        padding: 19px 0;
+    }
+
+    .trust-items {
+        gap: 15px 22px;
+    }
+
+    .trust-item {
+        font-size: 10px;
+    }
+
+    .section {
+        padding: 65px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .tools-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .tool-card {
+        min-height: auto;
+        padding: 19px;
+        display: grid;
+        grid-template-columns: 47px 1fr;
+        column-gap: 14px;
+        align-items: start;
+    }
+
+    .tool-icon {
+        grid-row: 1 / span 3;
+        margin-bottom: 0;
+        width: 44px;
+        height: 44px;
+    }
+
+    .tool-card h3 {
+        font-size: 14px;
+        margin: 2px 0 5px;
+    }
+
+    .tool-card p {
+        font-size: 11px;
+    }
+
+    .tool-link {
+        margin-top: 10px;
+    }
+
+    .feature-section {
+        padding: 0 0 65px;
+    }
+
+    .feature-banner {
+        padding: 29px 23px;
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 19px;
+    }
+
+    .feature-copy h2 {
+        font-size: 26px;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .step p {
+        max-width: 300px;
+    }
+
+    .faq-list summary {
+        padding: 17px;
+        font-size: 12px;
+    }
+
+    .faq-answer {
+        padding: 0 17px 17px;
+    }
+
+    .final-cta {
+        padding-bottom: 60px;
+    }
+
+    .cta-inner {
+        padding: 36px 21px;
+    }
+
+    .footer {
+        padding: 39px 0 20px;
+    }
+
+    .footer-top {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .footer-links {
+        justify-content: flex-start;
+        gap: 15px 20px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        line-height: 1.7;
+    }
+}
+
+@media (max-width: 360px) {
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+    }
 }
 </style>
 </head>
+
 <body>
-<div class="container">
-<!-- =====================================================
-     HEADER
-===================================================== -->
-<header>
-<h1>Split Bill Tools</h1>
-<p>
-Smart, simple tools for splitting bills, managing expenses,
-converting currencies, scanning receipts, and planning costs.
-</p>
-</header>
-<!-- =====================================================
-     EXPLORE MORE TOOLS
-===================================================== -->
-<section class="tool-sections">
-<h2>🧭 Explore More Tools</h2>
-<div class="tool-section-list">
-<!-- CURRENCY CONVERTER -->
-<a href="currency-converter.html"
-   class="tool-section-card">
-    <div class="tool-section-left">
-        <div class="tool-section-icon">
-            💱
-        </div>
-        <div>
-            <div class="tool-section-title">
-                Currency Converter
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+    <div class="container nav-inner">
+
+        <a href="/" class="brand" aria-label="SplitBillTools home">
+            <div class="brand-logo">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="white" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="3" width="16" height="18" rx="3"/>
+                    <path d="M8 8h8M8 12h3m3 0h2M8 16h3m3 0h2"/>
+                </svg>
             </div>
-            <div class="tool-section-description">
-                Convert between 100+ currencies using current exchange-rate data
+            <span class="brand-name">Split<span>Bill</span>Tools</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#tools">Explore Tools</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#faq">FAQs</a>
+            <a href="#tools" class="nav-cta">Get Started →</a>
+        </div>
+
+    </div>
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="container hero-grid">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                SIMPLE TOOLS. SMARTER EXPENSES.
             </div>
-        </div>
-    </div>
-    <div class="tool-section-arrow">
-        →
-    </div>
-</a>
-<!-- SPLIT BILL -->
-<a href="split-bill.html"
-   class="tool-section-card">
-    <div class="tool-section-left">
-        <div class="tool-section-icon">
-            🧮
-        </div>
-        <div>
-            <div class="tool-section-title">
-    Split Bill
-</div>
-            <div class="tool-section-description">
-                Scan receipts, split bills, calculate percentages and save results
+
+            <h1>
+                Make every expense
+                <span>easier to manage.</span>
+            </h1>
+
+            <p class="hero-description">
+                From splitting restaurant bills to planning trips,
+                managing shared expenses and converting currencies,
+                get the tools you need to make everyday money
+                calculations simpler.
+            </p>
+
+            <div class="hero-actions">
+                <a href="split-bill.html" class="btn-primary">
+                    Split a Bill <span>→</span>
+                </a>
+
+                <a href="#tools" class="btn-secondary">
+                    Explore All Tools
+                </a>
             </div>
-        </div>
-    </div>
-    <div class="tool-section-arrow">
-        →
-    </div>
-</a>
-<!-- ADVANCED BILL SPLITTING -->
-<a href="advanced-split.html"
-   class="tool-section-card">
-    <div class="tool-section-left">
-        <div class="tool-section-icon">
-            ⚖️
-        </div>
-        <div>
-            <div class="tool-section-title">
-                Advanced Bill Splitting
+
+            <div class="hero-trust">
+                <span><b>✓</b> Easy to use</span>
+                <span><b>✓</b> No complicated setup</span>
+                <span><b>✓</b> Works on mobile</span>
             </div>
-            <div class="tool-section-description">
-                Proportional, item-based, tax, tip and unequal splits
-            </div>
+
         </div>
-    </div>
-    <div class="tool-section-arrow">
-        →
-    </div>
-</a>
-<!-- TRAVEL BUDGET -->
-<a href="travel-budget.html"
-   class="tool-section-card">
-    <div class="tool-section-left">
-        <div class="tool-section-icon">
-            ✈️
-        </div>
-        <div>
-            <div class="tool-section-title">
-                Travel Budget
+
+
+        <!-- BILL SPLITTING VISUAL PREVIEW -->
+
+        <div class="preview-wrap">
+
+            <div class="preview-glow"></div>
+
+            <div class="preview-card">
+
+                <div class="preview-top">
+                    <div>
+                        <div class="preview-heading">Dinner expenses</div>
+                        <div class="preview-sub">Example bill breakdown</div>
+                    </div>
+                    <div class="preview-status">Example</div>
+                </div>
+
+                <div class="preview-total">
+                    <small>Total bill amount</small>
+                    <strong>$120.00</strong>
+                    <span>Shared between 3 people</span>
+                </div>
+
+                <div class="preview-members-title">
+                    Individual breakdown
+                </div>
+
+                <div class="preview-member">
+                    <div class="member-left">
+                        <div class="member-avatar avatar-one">JD</div>
+                        <div>
+                            <div class="member-name">James</div>
+                            <div class="member-detail">Person 01</div>
+                        </div>
+                    </div>
+                    <div class="member-amount">$40.00</div>
+                </div>
+
+                <div class="preview-member">
+                    <div class="member-left">
+                        <div class="member-avatar avatar-two">AM</div>
+                        <div>
+                            <div class="member-name">Alex</div>
+                            <div class="member-detail">Person 02</div>
+                        </div>
+                    </div>
+                    <div class="member-amount">$40.00</div>
+                </div>
+
+                <div class="preview-member">
+                    <div class="member-left">
+                        <div class="member-avatar avatar-three">SK</div>
+                        <div>
+                            <div class="member-name">Sarah</div>
+                            <div class="member-detail">Person 03</div>
+                        </div>
+                    </div>
+                    <div class="member-amount">$40.00</div>
+                </div>
+
+                <div class="preview-bottom">
+                    <span>Example equal split</span>
+                    <strong>✓ Balanced</strong>
+                </div>
+
             </div>
-            <div class="tool-section-description">
-                Plan trip, accommodation, food and transportation costs
+
+            <div class="floating-note">
+                <span class="floating-check">✓</span>
+                Simple. Clear. Organized.
             </div>
+
         </div>
+
     </div>
-    <div class="tool-section-arrow">
-        →
-    </div>
-</a>
-<!-- GROUP EXPENSES -->
-<a href="group-expenses.html"
-   class="tool-section-card">
-    <div class="tool-section-left">
-        <div class="tool-section-icon">
-            👥
-        </div>
-        <div>
-            <div class="tool-section-title">
-                Group Expenses
-            </div>
-            <div class="tool-section-description">
-                Manage roommate, vacation, event and group costs
-            </div>
-        </div>
-    </div>
-    <div class="tool-section-arrow">
-        →
-    </div>
-</a>
-<!-- BUSINESS EXPENSES -->
-<a href="business-expenses.html"
-   class="tool-section-card">
-    <div class="tool-section-left">
-        <div class="tool-section-icon">
-            💼
-        </div>
-        <div>
-            <div class="tool-section-title">
-                Business Expenses
-            </div>
-            <div class="tool-section-description">
-                Business travel, invoices, freight and import costs
-            </div>
-        </div>
-    </div>
-    <div class="tool-section-arrow">
-        →
-    </div>
-</a>
-<!-- STUDENT & LIVING COSTS -->
-<a href="student-living-costs.html"
-   class="tool-section-card">
-    <div class="tool-section-left">
-        <div class="tool-section-icon">
-            🎓
-        </div>
-        <div>
-            <div class="tool-section-title">
-                Student & Living Costs
-            </div>
-            <div class="tool-section-description">
-                Housing, rent, utilities, meals and study abroad budgets
-            </div>
-        </div>
-    </div>
-    <div class="tool-section-arrow">
-        →
-    </div>
-</a>
-</div>
-</section>
-<!-- =====================================================
-     FAQ
-===================================================== -->
-<section class="faq-section" id="faq">
-
-<h2>❓ Frequently Asked Questions</h2>
-
-<details>
-<summary>What can I use Split Bill Tools for?</summary>
-<p>
-Split Bill Tools provides a collection of tools for
-splitting bills, converting currencies, planning travel costs,
-managing group expenses, calculating business costs and
-organizing student and everyday living expenses.
-</p>
-</details>
-
-<details>
-<summary>What is the Currency Converter?</summary>
-<p>
-The Currency Converter lets you convert amounts between
-100+ currencies. Select the currency you are converting from,
-choose the currency you want to convert to, enter an amount
-and calculate the conversion.
-</p>
-<p>
-Exchange rates can change over time, so displayed conversions
-may differ from rates provided by banks, card providers or
-other financial institutions.
-</p>
-</details>
-
-<details>
-<summary>What can I do with Split Bill?</summary>
-<p>
-Split Bill includes tools for splitting bills, scanning receipts,
-copying and pasting receipt information, calculating percentage cuts
-and working with different currencies. You can review results and use
-the available save, share and delete options.
-</p>
-</details>
-
-<details>
-<summary>What is Advanced Bill Splitting?</summary>
-<p>
-Advanced Bill Splitting provides more flexible ways to divide
-a bill, including proportional and unequal splits, item-based
-splitting and calculations involving tax and tips.
-</p>
-</details>
-
-<details>
-<summary>What can I calculate with Travel Budget?</summary>
-<p>
-Travel Budget helps you plan and organize travel expenses.
-You can calculate trip costs, daily travel budgets,
-accommodation costs, food budgets, transportation costs
-and activities or entertainment expenses.
-</p>
-</details>
-
-<details>
-<summary>What is Group Expenses?</summary>
-<p>
-Group Expenses helps you manage shared costs for different
-situations, including roommate expenses, couples expenses,
-vacation expenses, road trips, events, weddings and group gifts.
-You can calculate how expenses should be divided between
-people or contributors.
-</p>
-</details>
-
-<details>
-<summary>What can I calculate with Business Expenses?</summary>
-<p>
-Business Expenses provides tools for common business-related
-costs, including corporate dinners, business travel, invoice
-splitting, freight costs, import costs and cost calculations
-based on weight or volume.
-</p>
-</details>
-
-<details>
-<summary>What is Student & Living Costs?</summary>
-<p>
-Student & Living Costs helps organize common housing and
-everyday living expenses. It includes tools for student
-housing, rent splitting, utility splitting, meal budgets
-and study abroad budgets.
-</p>
-</details>
-
-<details>
-<summary>Can I save my calculations?</summary>
-<p>
-Yes. Where saving is available, you can save your calculation
-and view it later in the saved history on the same device.
-You can also use the available share and delete options.
-</p>
-</details>
-
-<details>
-<summary>Where are my saved calculations stored?</summary>
-<p>
-Saved calculations are stored locally on your device and are
-not uploaded to our server. Your saved history is therefore
-available only on the device where it was saved.
-</p>
-</details>
-
-<details>
-<summary>Can I share my calculation?</summary>
-<p>
-Yes. Where the share option is available, you can share your
-calculation using the sharing features provided by your device
-or copy the result when device sharing is unavailable.
-</p>
-</details>
-
-<details>
-<summary>Can I edit receipt information after scanning?</summary>
-<p>
-Yes. After scanning or processing receipt information, review
-the detected items and prices carefully. Where editing controls
-are available, you can correct information, add missing items
-or remove incorrect items before using the final calculation.
-</p>
-</details>
-
-<details>
-<summary>Are currency exchange rates guaranteed?</summary>
-<p>
-No. Exchange rates are not guaranteed. Rates can change and
-may differ from those used by banks, payment providers,
-card issuers and other financial institutions.
-</p>
-</details>
-
 </section>
 
-<!-- =====================================================
-     FOOTER
-===================================================== -->
-<footer>
-<p>
-© <span id="currentYear"></span>
-Split Bill Tools |
-<a href="guide.html">
-How to Use
-</a> |
-<a href="#faq">
-FAQ
-</a> |
-<a href="privacy.html">
-Privacy Policy
-</a> |
-<a href="terms.html">
-Terms of Use
-</a> |
-<a href="about.html">
-About Us
-</a> |
-<a href="contact.html">
-Contact
-</a>
-</p>
+
+<!-- TRUST STRIP -->
+
+<section class="trust-strip">
+    <div class="container trust-items">
+
+        <div class="trust-item">
+            <span class="trust-icon">✦</span>
+            Everyday expense tools
+        </div>
+
+        <div class="trust-item">
+            <span class="trust-icon">◎</span>
+            Simple calculations
+        </div>
+
+        <div class="trust-item">
+            <span class="trust-icon">⌘</span>
+            Multiple financial tools
+        </div>
+
+        <div class="trust-item">
+            <span class="trust-icon">↗</span>
+            Mobile-friendly experience
+        </div>
+
+    </div>
+</section>
+
+
+<!-- EXPLORE TOOLS -->
+
+<section class="section tools-section" id="tools">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="section-label">YOUR EVERYDAY TOOLKIT</div>
+
+            <h2>Everything you need, in one place.</h2>
+
+            <p>
+                Explore practical tools designed to simplify
+                bills, budgets, currencies and shared expenses.
+                Choose a tool and get started.
+            </p>
+        </div>
+
+
+        <div class="tools-grid">
+
+            <!-- CURRENCY -->
+
+            <a href="currency-converter.html" class="tool-card">
+
+                <div class="tool-icon icon-blue">💱</div>
+
+                <h3>Currency Converter</h3>
+
+                <p>
+                    Convert between 100+ currencies using
+                    available exchange-rate data.
+                </p>
+
+                <span class="tool-link">
+                    Convert currencies <span>→</span>
+                </span>
+
+            </a>
+
+
+            <!-- SPLIT BILL -->
+
+            <a href="split-bill.html" class="tool-card">
+
+                <div class="tool-icon icon-green">🧮</div>
+
+                <h3>Split Bill</h3>
+
+                <p>
+                    Scan receipts, divide bills, calculate
+                    percentages and organize results.
+                </p>
+
+                <span class="tool-link">
+                    Split a bill <span>→</span>
+                </span>
+
+            </a>
+
+
+            <!-- ADVANCED SPLIT -->
+
+            <a href="advanced-split.html" class="tool-card">
+
+                <div class="tool-icon icon-purple">⚖️</div>
+
+                <h3>Advanced Bill Splitting</h3>
+
+                <p>
+                    Handle proportional, item-based, unequal
+                    splits, taxes and tips.
+                </p>
+
+                <span class="tool-link">
+                    Explore advanced splitting <span>→</span>
+                </span>
+
+            </a>
+
+
+            <!-- TRAVEL -->
+
+            <a href="travel-budget.html" class="tool-card">
+
+                <div class="tool-icon icon-orange">✈️</div>
+
+                <h3>Travel Budget</h3>
+
+                <p>
+                    Organize trip expenses, accommodation,
+                    food, transportation and activities.
+                </p>
+
+                <span class="tool-link">
+                    Plan your trip <span>→</span>
+                </span>
+
+            </a>
+
+
+            <!-- GROUP EXPENSES -->
+
+            <a href="group-expenses.html" class="tool-card">
+
+                <div class="tool-icon icon-cyan">👥</div>
+
+                <h3>Group Expenses</h3>
+
+                <p>
+                    Manage shared costs for roommates,
+                    vacations, events and group activities.
+                </p>
+
+                <span class="tool-link">
+                    Manage group costs <span>→</span>
+                </span>
+
+            </a>
+
+
+            <!-- BUSINESS -->
+
+            <a href="business-expenses.html" class="tool-card">
+
+                <div class="tool-icon icon-gold">💼</div>
+
+                <h3>Business Expenses</h3>
+
+                <p>
+                    Calculate business travel, invoices,
+                    freight, import and operational costs.
+                </p>
+
+                <span class="tool-link">
+                    Explore business tools <span>→</span>
+                </span>
+
+            </a>
+
+
+            <!-- STUDENT -->
+
+            <a href="student-living-costs.html" class="tool-card">
+
+                <div class="tool-icon icon-pink">🎓</div>
+
+                <h3>Student & Living Costs</h3>
+
+                <p>
+                    Organize housing, rent, utilities,
+                    meals and study-abroad budgets.
+                </p>
+
+                <span class="tool-link">
+                    Manage living costs <span>→</span>
+                </span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURE BANNER -->
+
+<section class="feature-section">
+    <div class="container">
+
+        <div class="feature-banner">
+
+            <div class="feature-copy">
+
+                <div class="section-label">
+                    MAKE EXPENSES SIMPLER
+                </div>
+
+                <h2>
+                    Less time calculating.
+                    More time enjoying life.
+                </h2>
+
+                <p>
+                    Whether you're sharing a dinner bill,
+                    organizing a trip or managing everyday costs,
+                    find the right tool to help you stay organized.
+                </p>
+
+            </div>
+
+            <a href="split-bill.html" class="feature-button">
+                Try Split Bill →
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="section steps-section" id="how-it-works">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="section-label">GET STARTED</div>
+
+            <h2>Simple from the first click.</h2>
+
+            <p>
+                Find the right tool and get straight to work.
+                No complicated process.
+            </p>
+        </div>
+
+        <div class="steps-grid">
+
+            <div class="step">
+                <div class="step-number">01</div>
+                <h3>Choose your tool</h3>
+                <p>
+                    Select the calculator or expense tool
+                    that matches what you need.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">02</div>
+                <h3>Enter your details</h3>
+                <p>
+                    Add the amounts, expenses, currencies
+                    or other required information.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">03</div>
+                <h3>Get your results</h3>
+                <p>
+                    Review your calculations and use the
+                    available save or sharing features.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FAQ -->
+
+<section class="section faq-section" id="faq">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="section-label">NEED TO KNOW</div>
+
+            <h2>Frequently asked questions.</h2>
+
+            <p>
+                Helpful answers about using SplitBillTools
+                and its available features.
+            </p>
+        </div>
+
+
+        <div class="faq-container">
+
+            <div class="faq-list">
+
+                <details>
+                    <summary>What can I use SplitBillTools for?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            SplitBillTools provides online tools for splitting bills,
+                            converting currencies, scanning receipts, planning
+                            travel costs, managing group expenses, calculating
+                            business expenses and organizing student and
+                            everyday living costs.
+                        </p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Is SplitBillTools easy to use?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Yes. Choose a tool, enter the required information
+                            and review your results. Each tool is designed
+                            to make its particular calculation easier.
+                        </p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>What is the Currency Converter?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            The Currency Converter lets you convert amounts
+                            between 100+ currencies. Select your starting
+                            currency, choose the currency you want and enter
+                            an amount.
+                        </p>
+                        <p>
+                            Exchange rates change over time, so displayed
+                            conversions may differ from rates used by banks,
+                            card providers and other financial institutions.
+                        </p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>What can I do with Split Bill?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Split Bill includes tools for splitting bills,
+                            scanning receipts, copying and pasting receipt
+                            information, calculating percentage cuts and
+                            working with different currencies. Available
+                            save, share and delete options let you manage
+                            your results.
+                        </p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>What is Advanced Bill Splitting?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Advanced Bill Splitting provides flexible ways
+                            to divide a bill, including proportional and
+                            unequal splits, item-based splitting and
+                            calculations involving taxes and tips.
+                        </p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>What can I calculate with Travel Budget?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Travel Budget helps organize trip costs,
+                            daily budgets, accommodation, food,
+                            transportation, activities and entertainment.
+                        </p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>What is Group Expenses?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Group Expenses helps manage shared costs
+                            for roommates, couples, vacations, road trips,
+                            events, weddings and group gifts.
+                        </p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>What can I calculate with Business Expenses?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Business Expenses provides tools for common
+                            business-related costs, including corporate
+                            dinners, business travel, invoice splitting,
+                            freight costs, import costs and calculations
+                            based on weight or volume.
+                        </p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>What is Student & Living Costs?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Student & Living Costs helps organize housing,
+                            rent, utilities, meals and study-abroad budgets.
+                        </p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Can I save my calculations?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Yes. Where saving is available, calculations
+                            can be saved and viewed later in the saved
+                            history on the same device.
+                        </p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Where are my saved calculations stored?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Saved calculations are stored locally on
+                            your device and are not uploaded to our
+                            server. Your saved history is therefore
+                            available only on the device where it was saved.
+                        </p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Can I share my calculation?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Where the share option is available,
+                            you can share your calculation using
+                            your device's sharing features or copy
+                            the result when device sharing is unavailable.
+                        </p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Can I edit receipt information after scanning?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Yes. Where editing controls are available,
+                            you can review detected receipt items and
+                            prices, correct information, add missing
+                            items or remove incorrect items.
+                        </p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Are currency exchange rates guaranteed?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            No. Exchange rates are not guaranteed.
+                            Rates can change and may differ from those
+                            used by banks, payment providers, card
+                            issuers and other financial institutions.
+                        </p>
+                    </div>
+                </details>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL CTA -->
+
+<section class="final-cta">
+    <div class="container">
+
+        <div class="cta-inner">
+
+            <h2>Ready to make expenses easier?</h2>
+
+            <p>
+                Explore the tools, simplify your calculations
+                and take control of everyday costs.
+            </p>
+
+            <a href="#tools" class="cta-button">
+                Explore SplitBillTools →
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-top">
+
+            <div class="footer-brand">
+
+                <a href="/" class="brand">
+                    <div class="brand-logo">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="white" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="3" width="16" height="18" rx="3"/>
+                            <path d="M8 8h8M8 12h3m3 0h2M8 16h3m3 0h2"/>
+                        </svg>
+                    </div>
+                    <span class="brand-name">Split<span>Bill</span>Tools</span>
+                </a>
+
+                <p>
+                    Practical tools for splitting bills,
+                    managing expenses, converting currencies
+                    and making everyday financial calculations simpler.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <a href="guide.html">How to Use</a>
+                <a href="#tools">Explore Tools</a>
+                <a href="#faq">FAQs</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Use</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <span>
+                © <span id="currentYear"></span>
+                SplitBillTools. All rights reserved.
+            </span>
+
+            <a href="/">Made for simpler everyday expenses.</a>
+
+        </div>
+
+    </div>
+
 </footer>
-</div>
-<!-- =====================================================
-     PWA SERVICE WORKER + INSTALL PROMPT
-===================================================== -->
+
+
+<!-- SCRIPTS -->
+
 <script>
 "use strict";
-/* =====================================================
-   YEAR
-===================================================== */
+
+/* CURRENT YEAR */
+
 document.getElementById("currentYear").textContent =
     new Date().getFullYear();
-/* =====================================================
-   PWA SERVICE WORKER
-===================================================== */
+
+
+/* SERVICE WORKER */
+
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", function() {
         navigator.serviceWorker
@@ -625,53 +1982,7 @@ if ("serviceWorker" in navigator) {
             });
     });
 }
-/* =====================================================
-   PWA INSTALL PROMPT
-===================================================== */
-let deferredInstallPrompt = null;
-const installButton =
-    document.getElementById("installAppButton");
-window.addEventListener(
-    "beforeinstallprompt",
-    function(event) {
-        event.preventDefault();
-        deferredInstallPrompt = event;
-        if (installButton) {
-            installButton.style.display =
-                "block";
-        }
-    }
-);
-if (installButton) {
-    installButton.addEventListener(
-        "click",
-        async function() {
-            if (!deferredInstallPrompt) {
-                alert(
-                    "If the install option does not appear, open your browser menu and choose Install App or Add to Home Screen."
-                );
-                return;
-            }
-            deferredInstallPrompt.prompt();
-            const choice =
-                await deferredInstallPrompt.userChoice;
-            console.log(
-                "PWA installation choice:",
-                choice.outcome
-            );
-            deferredInstallPrompt = null;
-        }
-    );
-}
-window.addEventListener(
-    "appinstalled",
-    function() {
-        console.log(
-    "Split Bill Tools was installed."
-);
-        deferredInstallPrompt = null;
-    }
-);
 </script>
+
 </body>
 </html>
